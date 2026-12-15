@@ -111,7 +111,7 @@
 						"referenceName": "DSParquet",
 						"type": "DatasetReference",
 						"parameters": {
-							"container": "landing.landing_files",
+							"container": "landing.landingfiles",
 							"folder": {
 								"value": "@concat(activity('read table list').output.firstRow.source_system,\r\n'/',\r\nactivity('read table list').output.firstRow.source_table_name,\r\n'/',\r\nvariables('start_time'))",
 								"type": "Expression"
