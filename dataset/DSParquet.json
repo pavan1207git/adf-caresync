@@ -18,10 +18,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"folderPath": {
-					"value": "@dataset().folder",
-					"type": "Expression"
-				},
+				"folderPath": "landing.landingfiles",
 				"fileSystem": {
 					"value": "@dataset().container",
 					"type": "Expression"
