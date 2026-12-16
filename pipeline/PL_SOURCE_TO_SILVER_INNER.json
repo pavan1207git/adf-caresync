@@ -113,12 +113,84 @@
 						"parameters": {
 							"container": "landing",
 							"folder": {
-								"value": "@concat(activity('read table list').output.firstRow.source_system,\r\n'/',\r\nactivity('read table list').output.firstRow.source_table_name,\r\n'/',\r\nvariables('start_time'))",
+								"value": "@concat(activity('read table list').output.firstRow.source_system,\n'/',\nactivity('read table list').output.firstRow.source_table_name,\n'/',\nvariables('start_time'))",
 								"type": "Expression"
 							}
 						}
 					}
 				]
+			},
+			{
+				"name": "LANDING_TO_BRONZE",
+				"type": "DatabricksNotebook",
+				"dependsOn": [
+					{
+						"activity": "Source to Landing Ingestion",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/caresync-repo/caresync-adb-repo/Landing_To_Bronze",
+					"baseParameters": {
+						"source_system": {
+							"value": "@activity('read table list').output.firstRow.source_system",
+							"type": "Expression"
+						},
+						"table_name": {
+							"value": "@activity('read table list').output.firstRow.bronze_table_name",
+							"type": "Expression"
+						},
+						"landing_timestamp": "2026-12-16_03:07:02"
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "LS_AzureDatabricks",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "BRONZE_TO_SILVER",
+				"type": "DatabricksNotebook",
+				"dependsOn": [
+					{
+						"activity": "LANDING_TO_BRONZE",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/caresync-repo/caresync-adb-repo/Bronze_To_Silver",
+					"baseParameters": {
+						"table_name": {
+							"value": "@activity('read table list').output.firstRow.silver_table_name",
+							"type": "Expression"
+						},
+						"landing_timestamp": "2026-12-16_03:07:02"
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "LS_AzureDatabricks",
+					"type": "LinkedServiceReference"
+				}
 			}
 		],
 		"parameters": {
