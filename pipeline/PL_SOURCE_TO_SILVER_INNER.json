@@ -117,6 +117,8 @@
 			{
 				"name": "LANDING_TO_BRONZE",
 				"type": "DatabricksNotebook",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "Source to Landing Ingestion",
@@ -155,6 +157,8 @@
 			{
 				"name": "BRONZE_TO_SILVER",
 				"type": "DatabricksNotebook",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "LANDING_TO_BRONZE",
@@ -197,6 +201,8 @@
 			{
 				"name": "Update failed status",
 				"type": "Script",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "BRONZE_TO_SILVER",
@@ -301,7 +307,7 @@
 							"typeProperties": {
 								"variableName": "watermark_value",
 								"value": {
-									"value": "@activity('read table list').output.firstRow.watermark_value",
+									"value": "@{activity('Read Watermark').output.firstRow.watermark_value}",
 									"type": "Expression"
 								}
 							}
@@ -312,6 +318,8 @@
 			{
 				"name": "check load type and update watermark",
 				"type": "IfCondition",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "BRONZE_TO_SILVER",
