@@ -273,6 +273,30 @@
 									"type": "DatasetReference"
 								}
 							}
+						},
+						{
+							"name": "watermark_value",
+							"type": "SetVariable",
+							"dependsOn": [
+								{
+									"activity": "Read Watermark",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "watermark_value",
+								"value": {
+									"value": "@activity('read table list').output.firstRow.watermark_value",
+									"type": "Expression"
+								}
+							}
 						}
 					]
 				}
@@ -290,6 +314,9 @@
 		},
 		"variables": {
 			"start_time": {
+				"type": "String"
+			},
+			"watermark_value": {
 				"type": "String"
 			}
 		},
