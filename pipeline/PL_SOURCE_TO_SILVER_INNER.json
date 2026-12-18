@@ -77,7 +77,11 @@
 							"value": "@activity('read table list').output.firstRow.bronze_table_name",
 							"type": "Expression"
 						},
-						"landing_timestamp": "2026-12-16_03:07:02"
+						"landing_timestamp": "2026-12-16_03:07:02",
+						"source_file_format": {
+							"value": "@coalesce(activity('read table list').output.firstRow.source_file_format,'')",
+							"type": "Expression"
+						}
 					}
 				},
 				"linkedServiceName": {
